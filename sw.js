@@ -1,4 +1,4 @@
-const CACHE='studybank-v4-1-patch-042';
+const CACHE='studybank-v4-1-patch-043';
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(['./','./index.html','./config.js'].map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE&&k.startsWith('studybank-'))await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(new URL('./',self.location.href).pathname))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const res=await fetch(r,{cache:'no-store'});if(res.ok)await c.put(r,res.clone());return res}catch(err){return await c.match(r)||(r.mode==='navigate'?await c.match('./index.html'):null)||Response.error()}})())});
